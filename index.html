@@ -6,6 +6,12 @@
   <title>KP Fincrest™ | Accounting, Taxation, Audit & Compliance</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init("_qNAUjCFwsL4FKN6p");
+    })();
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     html, body {
@@ -761,7 +767,7 @@
 
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
-            <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Your Email (Optional)</label>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Your Email (Required for Email Ticket)</label>
             <input type="email" id="client-email" placeholder="Enter your email address" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
           </div>
           <div>
@@ -1157,7 +1163,7 @@
 
       const clientName = nameInput.value.trim();
       const clientPhone = phoneInput.value.trim();
-      const clientEmail = emailInput.value.trim() || "Not provided";
+      const clientEmail = emailInput.value.trim();
       const priority = priorityInput.value;
       const details = msgInput.value.trim() || "Please connect regarding this service.";
 
@@ -1168,26 +1174,36 @@
           `*Priority:* ${encodeURIComponent(priority)}%0A` +
           `*Name:* ${encodeURIComponent(clientName)}%0A` +
           `*Phone:* ${encodeURIComponent(clientPhone)}%0A` +
-          `*Email:* ${encodeURIComponent(clientEmail)}%0A` +
+          `*Email:* ${encodeURIComponent(clientEmail || "Not provided")}%0A` +
           `*Service:* ${encodeURIComponent(service)}%0A` +
           `*Query Details:* ${encodeURIComponent(details)}`;
 
         window.open(`https://wa.me/${kpWhatsappNumber}?text=${waText}`, '_blank');
       } else {
-        const subject = encodeURIComponent(`[Ticket #${ticketId}] ${service} Inquiry - ${clientName}`);
-        const body = encodeURIComponent(
-          `Hello KP Fincrest™ Support Desk,\n\n` +
-          `A new service query ticket has been raised:\n\n` +
-          `Ticket ID: #${ticketId}\n` +
-          `Priority: ${priority}\n` +
-          `Name / Business: ${clientName}\n` +
-          `Phone / WhatsApp: ${clientPhone}\n` +
-          `Email: ${clientEmail}\n` +
-          `Service Required: ${service}\n` +
-          `Query Details: ${details}\n\n` +
-          `Regards,\n${clientName}`
-        );
-        window.location.href = `mailto:${kpSupportEmail}?subject=${subject}&body=${body}`;
+        if (!clientEmail) {
+          alert("Please enter your Email Address so we can send your automated Ticket Confirmation.");
+          emailInput.focus();
+          return;
+        }
+
+        const templateParams = {
+          ticket_id: ticketId,
+          client_name: clientName,
+          client_phone: clientPhone,
+          client_email: clientEmail,
+          priority: priority,
+          service: service,
+          details: details
+        };
+
+        emailjs.send("service_r8pew99", "template_2jqhhcs", templateParams)
+          .then(() => {
+            alert(`Ticket #${ticketId} submitted! A confirmation email has been sent to ${clientEmail}.`);
+          })
+          .catch((error) => {
+            console.error("EmailJS Error:", error);
+            alert("Failed to send ticket via email. Please try WhatsApp or check your internet connection.");
+          });
       }
     }
   </script>
