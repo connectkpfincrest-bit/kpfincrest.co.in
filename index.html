@@ -42,38 +42,73 @@
       border-radius: 3px;
     }
 
-    /* Prominent Bidirectional Left-Right & Up-Down Motion (Never Leaves Screen Blank) */
+    /* Eye-Catching 3D Elastic Left-Right & Up-Down Bidirectional Sliding */
     .kp-anim {
       opacity: 1;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+      transition:
+        transform 0.95s cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity 0.75s ease,
+        box-shadow 0.75s ease;
       will-change: transform, opacity;
     }
     .kp-anim.out-left {
-      transform: translateX(-85px);
-      opacity: 0.15;
+      transform: perspective(1000px) translateX(-140px) rotateY(14deg) scale(0.92);
+      opacity: 0.08;
     }
     .kp-anim.out-right {
-      transform: translateX(85px);
-      opacity: 0.15;
+      transform: perspective(1000px) translateX(140px) rotateY(-14deg) scale(0.92);
+      opacity: 0.08;
     }
     .kp-anim.out-up {
-      transform: translateY(55px) scale(0.96);
-      opacity: 0.15;
+      transform: perspective(1000px) translateY(80px) scale(0.9);
+      opacity: 0.08;
     }
     .kp-anim.in-view {
-      transform: translate(0, 0) scale(1);
+      transform: perspective(1000px) translate(0, 0) rotateY(0deg) scale(1);
       opacity: 1;
     }
     @media (max-width: 768px) {
       .kp-anim.out-left {
-        transform: translateX(-60px);
+        transform: perspective(800px) translateX(-95px) rotateY(12deg) scale(0.92);
       }
       .kp-anim.out-right {
-        transform: translateX(60px);
+        transform: perspective(800px) translateX(95px) rotateY(-12deg) scale(0.92);
       }
       .kp-anim.out-up {
-        transform: translateY(45px) scale(0.96);
+        transform: perspective(800px) translateY(65px) scale(0.92);
       }
+    }
+
+    /* Starting Logo Card Eye-Catching Gold Shimmer + Floating Pulse */
+    .kp-logo-showcase {
+      position: relative;
+      overflow: hidden;
+      animation: kpLogoFloat 4.5s ease-in-out infinite;
+    }
+    .kp-logo-showcase::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(243, 208, 120, 0.22) 50%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      animation: kpGoldShine 4s infinite;
+      pointer-events: none;
+    }
+    @keyframes kpGoldShine {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+    @keyframes kpLogoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     /* Smooth Horizontal Services Ticker (No Icons, Only Clean Names) */
@@ -129,7 +164,12 @@
       padding: 32px 18px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition:
+        transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity 0.75s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -138,8 +178,8 @@
     .kp-service-box:hover {
       background-color: #1e293b;
       border-color: #d4af37;
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transform: translateY(-6px) scale(1.02) !important;
+      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.18);
     }
     .kp-box-icon {
       font-size: 32px;
@@ -148,7 +188,7 @@
       transition: transform 0.25s ease;
     }
     .kp-service-box:hover .kp-box-icon {
-      transform: scale(1.08);
+      transform: scale(1.12);
     }
     .kp-box-title {
       font-size: 15.5px;
@@ -434,16 +474,16 @@
   <section id="home" class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 sm:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto">
 
-      <!-- Sabse Upar: KP Fincrest™ Logo Card -->
-      <div class="flex justify-center mb-12 kp-anim" data-dir="up">
-        <div class="bg-slate-950 p-6 sm:p-8 rounded-2xl border gold-border shadow-2xl max-w-xs sm:max-w-sm w-full text-center">
+      <!-- Sabse Upar: KP Fincrest™ Logo Card (3D Left-to-Right Elastic Slide + Gold Shimmer) -->
+      <div class="flex justify-center mb-12 kp-anim out-left" data-dir="left">
+        <div class="kp-logo-showcase bg-slate-950 p-6 sm:p-8 rounded-2xl border-2 gold-border shadow-2xl max-w-xs sm:max-w-sm w-full text-center">
           <img src="Logo.png" alt="KP Fincrest™ Trademark Logo" class="w-52 h-52 sm:w-60 sm:h-60 mx-auto object-contain rounded-xl mb-4" />
           <p class="text-xs text-amber-400 font-semibold tracking-widest uppercase">Trusted Compliance Partner</p>
         </div>
       </div>
       
-      <!-- Uske Neeche: End-to-End Headline Block -->
-      <div class="text-center max-w-4xl mx-auto mb-16 kp-anim" data-dir="up">
+      <!-- Uske Neeche: End-to-End Headline Block (Slides Right-to-Left) -->
+      <div class="text-center max-w-4xl mx-auto mb-16 kp-anim out-right" data-dir="right">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border gold-border text-amber-400 text-xs sm:text-sm font-medium mb-6">
           <span>KP FINCREST™ • Pan-India Compliance & Advisory</span>
         </div>
@@ -509,7 +549,7 @@
 
   <!-- 3. Express Service / Last-Minute Deadline Urgency Banner -->
   <section class="py-12 px-4 sm:px-8 bg-slate-900/50 border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 kp-anim" data-dir="up">
+    <div class="max-w-6xl mx-auto bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 kp-anim" data-dir="right">
       <div class="flex items-start sm:items-center gap-4 text-left">
         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl gold-bg text-slate-950 flex items-center justify-center text-2xl shrink-0 shadow-lg">
           <i class="fa-solid fa-bolt"></i>
@@ -988,6 +1028,7 @@
       const card = document.createElement("div");
       card.className = "kp-service-box kp-anim";
       card.setAttribute("data-dir", index % 2 === 0 ? "left" : "right");
+      card.style.transitionDelay = `${(index % 3) * 90}ms`;
       card.onclick = () => openServiceModal(index);
       card.innerHTML = `
         <div class="kp-box-icon"><i class="${service.icon}"></i></div>
@@ -995,6 +1036,16 @@
         <span class="kp-tap-hint">Tap for details ↗</span>
       `;
       gridContainer.appendChild(card);
+    });
+
+    // Trigger initial entrance slide for top Logo & Hero immediately on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.querySelectorAll('#home .kp-anim').forEach((el) => {
+          el.classList.remove('out-left', 'out-right', 'out-up');
+          el.classList.add('in-view');
+        });
+      }, 120);
     });
 
     // Bidirectional Scroll Animation Observer (Triggers scrolling DOWN and UP without hiding content)
