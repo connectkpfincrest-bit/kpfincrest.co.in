@@ -44,7 +44,7 @@
       border-radius: 3px;
     }
 
-    /* Smooth Dual-Direction Services Ticker (No Icons, Only Clean Names) */
+    /* Smooth Horizontal Services Ticker (No Icons, Only Clean Names) */
     .kp-ticker-wrap {
       background: linear-gradient(90deg, #020617 0%, #0f172a 50%, #020617 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
@@ -263,12 +263,12 @@
     </div>
   </div>
 
-  <!-- Main Sticky Navigation (Clean Brand Name Only) -->
+  <!-- Main Sticky Navigation -->
   <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b gold-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
       
       <!-- Logo + Brand Name Only -->
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#home" class="flex items-center gap-3 group">
         <img src="Logo.png" alt="KP Fincrest™ Logo" class="h-11 w-11 rounded-lg object-cover border gold-border shadow-md" onerror="this.style.display='none'" />
         <span class="brand-font text-xl sm:text-2xl font-bold tracking-wide text-white">
           KP FINCREST<sup class="text-xs text-amber-400 ml-0.5 font-sans">TM</sup>
@@ -398,32 +398,89 @@
     </div>
   </div>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
-    <div class="max-w-5xl mx-auto text-center" data-aos="fade-up">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border gold-border text-amber-400 text-xs sm:text-sm font-medium mb-6">
-        <span>KP FINCREST™ • Pan-India Compliance & Advisory</span>
+  <!-- 1 & 2. Starting Showcase: Hero Intro + KP Fincrest™ Logo Card + About Us Together -->
+  <section id="home" class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Top Hero Headline Block -->
+      <div class="text-center max-w-4xl mx-auto mb-16" data-aos="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border gold-border text-amber-400 text-xs sm:text-sm font-medium mb-6">
+          <span>KP FINCREST™ • Pan-India Compliance & Advisory</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+          End-to-End <span class="gold-text">Accounting, Taxation, Payroll, Audit & Regulatory Compliances</span> Solutions for Businesses & Individuals Across India.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-9">
+          Zero compliance stress. Total financial clarity. Partner with KP Fincrest™ to streamline your filings, registrations, and business growth.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#services" class="gold-bg text-slate-950 font-bold px-8 py-3.5 rounded-xl hover:opacity-90 transition shadow-lg">
+            Explore All Services
+          </a>
+          <a href="https://wa.me/918530306238" target="_blank" rel="noopener noreferrer" class="border gold-border bg-slate-900/70 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-slate-800 transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+            <span>Chat on WhatsApp Business</span>
+          </a>
+        </div>
       </div>
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
-        End-to-End <span class="gold-text">Accounting, Taxation, Payroll, Audit & Regulatory Compliances</span> Solutions for Businesses & Individuals Across India.
-      </h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10">
-        Zero compliance stress. Total financial clarity. Partner with KP Fincrest™ to streamline your filings, registrations, and business growth.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="#services" class="gold-bg text-slate-950 font-bold px-8 py-3.5 rounded-xl hover:opacity-90 transition shadow-lg">
-          Explore All Services
-        </a>
-        <a href="https://wa.me/918530306238" target="_blank" rel="noopener noreferrer" class="border gold-border bg-slate-900/70 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-slate-800 transition flex items-center justify-center gap-2">
-          <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
-          <span>Chat on WhatsApp Business</span>
-        </a>
+
+      <!-- About Us & Logo Card Directly Below Hero -->
+      <div id="about" class="grid md:grid-cols-12 gap-10 items-center pt-12 border-t border-slate-800/80">
+        
+        <!-- Brand Card / Logo Showcase (Slides Left-to-Right) -->
+        <div class="md:col-span-5 flex justify-center" data-aos="fade-right">
+          <div class="bg-slate-950 p-6 rounded-2xl border gold-border shadow-2xl max-w-xs w-full text-center">
+            <img src="Logo.png" alt="KP Fincrest™ Trademark Logo" class="w-56 h-56 mx-auto object-contain rounded-xl mb-4" />
+            <p class="text-xs text-amber-400 font-semibold tracking-widest uppercase">Trusted Compliance Partner</p>
+          </div>
+        </div>
+
+        <!-- About Content (Slides Right-to-Left) -->
+        <div class="md:col-span-7 space-y-5" data-aos="fade-left">
+          <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">About Us</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white">
+            Simplifying Finance & Compliance So You Can Scale Stress-Free
+          </h2>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            <strong>KP Fincrest™</strong> delivers end-to-end accounting, tax, audit, and compliance services tailored for modern businesses and individuals across India.
+          </p>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Whether you're launching a new venture, managing monthly GST and payroll, or preparing for statutory audits, we handle the numbers and paperwork so you can scale stress-free.
+          </p>
+
+          <!-- Key Highlights -->
+          <div class="grid sm:grid-cols-2 gap-3.5 pt-2 text-sm text-slate-200">
+            <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+              <span class="text-emerald-400 font-bold">✔</span>
+              <span>Income Tax, TDS & GST Compliance</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+              <span class="text-emerald-400 font-bold">✔</span>
+              <span>Statutory & Tax Audits</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+              <span class="text-emerald-400 font-bold">✔</span>
+              <span>PF, ESIC, PTRC/PTEC & NGO (80G) Registrations</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+              <span class="text-emerald-400 font-bold">✔</span>
+              <span>Payroll, Financial Reports & Business Advisory</span>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <a href="mailto:connect.kpfincrest@gmail.com" class="inline-flex items-center gap-2 text-amber-400 hover:underline font-medium text-sm sm:text-base">
+              <span>✉️ Reach out today: connect.kpfincrest@gmail.com</span>
+            </a>
+          </div>
+        </div>
       </div>
+
     </div>
   </section>
 
-  <!-- Last-Minute Filing / Deadline Urgency Banner -->
-  <section class="px-4 sm:px-8 -mt-4 mb-12 relative z-10">
+  <!-- 3. Express Service / Last-Minute Deadline Urgency Banner -->
+  <section class="py-12 px-4 sm:px-8 bg-slate-900/50 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6" data-aos="zoom-in">
       <div class="flex items-start sm:items-center gap-4 text-left">
         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl gold-bg text-slate-950 flex items-center justify-center text-2xl shrink-0 shadow-lg">
@@ -452,65 +509,11 @@
     </div>
   </section>
 
-  <!-- About Us Section (Left-to-Right & Right-to-Left Motion) -->
-  <section id="about" class="py-20 px-4 sm:px-8 bg-slate-900/60 border-y border-slate-800/80">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
-      
-      <!-- Brand Card / Logo Showcase (Slides from Left) -->
-      <div class="md:col-span-5 flex justify-center" data-aos="fade-right">
-        <div class="bg-slate-950 p-6 rounded-2xl border gold-border shadow-2xl max-w-xs w-full text-center">
-          <img src="Logo.png" alt="KP Fincrest™ Trademark Logo" class="w-56 h-56 mx-auto object-contain rounded-xl mb-4" />
-          <p class="text-xs text-amber-400 font-semibold tracking-widest uppercase">Trusted Compliance Partner</p>
-        </div>
-      </div>
-
-      <!-- About Content (Slides from Right) -->
-      <div class="md:col-span-7 space-y-5" data-aos="fade-left">
-        <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">About Us</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-white">
-          Simplifying Finance & Compliance So You Can Scale Stress-Free
-        </h2>
-        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-          <strong>KP Fincrest™</strong> delivers end-to-end accounting, tax, audit, and compliance services tailored for modern businesses and individuals across India.
-        </p>
-        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-          Whether you're launching a new venture, managing monthly GST and payroll, or preparing for statutory audits, we handle the numbers and paperwork so you can scale stress-free.
-        </p>
-
-        <!-- Key Highlights -->
-        <div class="grid sm:grid-cols-2 gap-3.5 pt-2 text-sm text-slate-200">
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-            <span class="text-emerald-400 font-bold">✔</span>
-            <span>Income Tax, TDS & GST Compliance</span>
-          </div>
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-            <span class="text-emerald-400 font-bold">✔</span>
-            <span>Statutory & Tax Audits</span>
-          </div>
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-            <span class="text-emerald-400 font-bold">✔</span>
-            <span>PF, ESIC, PTRC/PTEC & NGO (80G) Registrations</span>
-          </div>
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-            <span class="text-emerald-400 font-bold">✔</span>
-            <span>Payroll, Financial Reports & Business Advisory</span>
-          </div>
-        </div>
-
-        <div class="pt-3">
-          <a href="mailto:connect.kpfincrest@gmail.com" class="inline-flex items-center gap-2 text-amber-400 hover:underline font-medium text-sm sm:text-base">
-            <span>✉️ Reach out today: connect.kpfincrest@gmail.com</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Upgraded Why Choose KP Fincrest™ Section (High-Trust Pillars + 3 Catchy Corporate Visuals) -->
+  <!-- 4. Why Choose KP Fincrest™ Section -->
   <section id="why-us" class="py-20 px-4 sm:px-8 bg-slate-950 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto space-y-20">
       
-      <!-- Section Heading & Trust Pillars -->
+      <!-- Section Heading -->
       <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
         <span class="text-amber-400 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">WHY CHOOSE KP FINCREST™</span>
         <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-4">
@@ -522,8 +525,8 @@
       </div>
 
       <!-- 3 Power Trust Badges -->
-      <div class="grid sm:grid-cols-3 gap-6" data-aos="fade-up">
-        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl">
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl" data-aos="fade-right">
           <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border gold-border text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
@@ -533,7 +536,7 @@
           </p>
         </div>
 
-        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl">
+        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl" data-aos="fade-up">
           <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border gold-border text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-headset"></i>
           </div>
@@ -543,7 +546,7 @@
           </p>
         </div>
 
-        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl">
+        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl" data-aos="fade-left">
           <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border gold-border text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-handshake"></i>
           </div>
@@ -617,7 +620,7 @@
     </div>
   </section>
 
-  <!-- Services Section (Clean 3-Column Icon Grid + Tap-to-View Modal) -->
+  <!-- 5. Our Services Section -->
   <section id="services" class="py-20 px-4 sm:px-8 bg-slate-900/40 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
@@ -656,7 +659,7 @@
     </div>
   </div>
 
-  <!-- Ticket-Based Inquiry / Contact Section -->
+  <!-- 6. Ticket-Based Inquiry / Contact Section -->
   <section id="contact" class="py-20 px-4 sm:px-8 bg-slate-950">
     <div class="max-w-4xl mx-auto bg-slate-900 border gold-border rounded-2xl p-6 sm:p-10 shadow-2xl" data-aos="zoom-in">
       <div class="text-center mb-8">
@@ -669,7 +672,7 @@
         </p>
       </div>
 
-      <!-- Generated Ticket Confirmation Banner (Hidden until submitted) -->
+      <!-- Generated Ticket Confirmation Banner -->
       <div id="ticket-confirmation-box" class="hidden mb-6 bg-emerald-950/60 border border-emerald-500/60 rounded-xl p-4 text-center">
         <p class="text-emerald-300 text-xs uppercase tracking-wider font-semibold">Support Ticket Generated</p>
         <p id="generated-ticket-display" class="text-xl font-extrabold text-white mt-1"></p>
@@ -790,10 +793,12 @@
 
   <!-- Interactive Scripts -->
   <script>
+    // Re-triggers animations both when scrolling down AND scrolling back up
     AOS.init({
-      duration: 800,
-      once: true,
-      offset: 70
+      duration: 750,
+      once: false,
+      mirror: true,
+      offset: 60
     });
 
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -965,8 +970,8 @@
     kpServicesData.forEach((service, index) => {
       const card = document.createElement("div");
       card.className = "kp-service-box";
-      card.setAttribute("data-aos", index % 2 === 0 ? "fade-up" : "zoom-in");
-      card.setAttribute("data-aos-delay", (index % 3) * 70);
+      card.setAttribute("data-aos", index % 2 === 0 ? "fade-right" : "fade-left");
+      card.setAttribute("data-aos-delay", (index % 3) * 60);
       card.onclick = () => openServiceModal(index);
       card.innerHTML = `
         <div class="kp-box-icon"><i class="${service.icon}"></i></div>
