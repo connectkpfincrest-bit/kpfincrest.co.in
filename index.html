@@ -6,8 +6,6 @@
   <title>KP Fincrest™ | Accounting, Taxation, Audit & Compliance</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- AOS Scroll Animation CSS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     html, body {
@@ -42,6 +40,29 @@
     .dropdown-scroll::-webkit-scrollbar-thumb {
       background: #d4af37;
       border-radius: 3px;
+    }
+
+    /* Fail-Safe Bidirectional Left-Right & Zoom Motion (Never Leaves Screen Blank) */
+    .kp-anim {
+      opacity: 1;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      will-change: transform;
+    }
+    .kp-anim.out-left {
+      transform: translateX(-28px);
+      opacity: 0.25;
+    }
+    .kp-anim.out-right {
+      transform: translateX(28px);
+      opacity: 0.25;
+    }
+    .kp-anim.out-up {
+      transform: translateY(22px);
+      opacity: 0.25;
+    }
+    .kp-anim.in-view {
+      transform: translate(0, 0);
+      opacity: 1;
     }
 
     /* Smooth Horizontal Services Ticker (No Icons, Only Clean Names) */
@@ -403,7 +424,7 @@
     <div class="max-w-6xl mx-auto">
 
       <!-- Sabse Upar: KP Fincrest™ Logo Card -->
-      <div class="flex justify-center mb-12" data-aos="zoom-in">
+      <div class="flex justify-center mb-12 kp-anim" data-dir="up">
         <div class="bg-slate-950 p-6 sm:p-8 rounded-2xl border gold-border shadow-2xl max-w-xs sm:max-w-sm w-full text-center">
           <img src="Logo.png" alt="KP Fincrest™ Trademark Logo" class="w-52 h-52 sm:w-60 sm:h-60 mx-auto object-contain rounded-xl mb-4" />
           <p class="text-xs text-amber-400 font-semibold tracking-widest uppercase">Trusted Compliance Partner</p>
@@ -411,7 +432,7 @@
       </div>
       
       <!-- Uske Neeche: End-to-End Headline Block -->
-      <div class="text-center max-w-4xl mx-auto mb-16" data-aos="fade-up">
+      <div class="text-center max-w-4xl mx-auto mb-16 kp-anim" data-dir="up">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border gold-border text-amber-400 text-xs sm:text-sm font-medium mb-6">
           <span>KP FINCREST™ • Pan-India Compliance & Advisory</span>
         </div>
@@ -433,7 +454,7 @@
       </div>
 
       <!-- Uske Neeche: About Us -->
-      <div id="about" class="max-w-4xl mx-auto pt-12 border-t border-slate-800/80 space-y-5 text-center sm:text-left" data-aos="fade-right">
+      <div id="about" class="max-w-4xl mx-auto pt-12 border-t border-slate-800/80 space-y-5 text-center sm:text-left kp-anim" data-dir="left">
         <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">About Us</span>
         <h2 class="text-2xl sm:text-4xl font-bold text-white">
           Simplifying Finance & Compliance So You Can Scale Stress-Free
@@ -447,19 +468,19 @@
 
         <!-- Key Highlights -->
         <div class="grid sm:grid-cols-2 gap-3.5 pt-2 text-sm text-slate-200 text-left">
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800" data-aos="fade-right">
+          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 kp-anim" data-dir="left">
             <span class="text-emerald-400 font-bold">✔</span>
             <span>Income Tax, TDS & GST Compliance</span>
           </div>
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800" data-aos="fade-left">
+          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 kp-anim" data-dir="right">
             <span class="text-emerald-400 font-bold">✔</span>
             <span>Statutory & Tax Audits</span>
           </div>
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800" data-aos="fade-right">
+          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 kp-anim" data-dir="left">
             <span class="text-emerald-400 font-bold">✔</span>
             <span>PF, ESIC, PTRC/PTEC & NGO (80G) Registrations</span>
           </div>
-          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800" data-aos="fade-left">
+          <div class="flex items-start gap-2.5 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 kp-anim" data-dir="right">
             <span class="text-emerald-400 font-bold">✔</span>
             <span>Payroll, Financial Reports & Business Advisory</span>
           </div>
@@ -477,7 +498,7 @@
 
   <!-- 3. Express Service / Last-Minute Deadline Urgency Banner -->
   <section class="py-12 px-4 sm:px-8 bg-slate-900/50 border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6" data-aos="zoom-in">
+    <div class="max-w-6xl mx-auto bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 kp-anim" data-dir="up">
       <div class="flex items-start sm:items-center gap-4 text-left">
         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl gold-bg text-slate-950 flex items-center justify-center text-2xl shrink-0 shadow-lg">
           <i class="fa-solid fa-bolt"></i>
@@ -510,7 +531,7 @@
     <div class="max-w-6xl mx-auto space-y-20">
       
       <!-- Section Heading -->
-      <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+      <div class="text-center max-w-3xl mx-auto kp-anim" data-dir="up">
         <span class="text-amber-400 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">WHY CHOOSE KP FINCREST™</span>
         <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-4">
           Your Most Trusted Financial & Compliance Partner
@@ -522,7 +543,7 @@
 
       <!-- 3 Power Trust Badges -->
       <div class="grid sm:grid-cols-3 gap-6">
-        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl" data-aos="fade-right">
+        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl kp-anim" data-dir="left">
           <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border gold-border text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
@@ -532,7 +553,7 @@
           </p>
         </div>
 
-        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl" data-aos="fade-up">
+        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl kp-anim" data-dir="up">
           <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border gold-border text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-headset"></i>
           </div>
@@ -542,7 +563,7 @@
           </p>
         </div>
 
-        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl" data-aos="fade-left">
+        <div class="bg-slate-900/90 border gold-border rounded-2xl p-6 text-center shadow-xl kp-anim" data-dir="right">
           <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border gold-border text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-handshake"></i>
           </div>
@@ -553,9 +574,9 @@
         </div>
       </div>
 
-      <!-- Row 1: Corporate Advisory Visual Left (fade-right) | Content Right (fade-left) -->
+      <!-- Row 1: Corporate Advisory Visual Left | Content Right -->
       <div class="grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
-        <div class="md:col-span-6" data-aos="fade-right">
+        <div class="md:col-span-6 kp-anim" data-dir="left">
           <div class="kp-visual-frame">
             <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="Corporate Financial Advisory Team" loading="lazy" />
             <div class="kp-visual-overlay"></div>
@@ -565,7 +586,7 @@
             </div>
           </div>
         </div>
-        <div class="md:col-span-6 space-y-4" data-aos="fade-left">
+        <div class="md:col-span-6 space-y-4 kp-anim" data-dir="right">
           <span class="inline-block px-3 py-1 rounded-md bg-amber-500/10 border gold-border text-amber-400 text-xs font-semibold">
             01 • TAXATION & GST MASTERY
           </span>
@@ -583,9 +604,9 @@
         </div>
       </div>
 
-      <!-- Row 2: Content Left (fade-right) | Business Growth Analytics Visual Right (fade-left) -->
+      <!-- Row 2: Content Left | Business Growth Analytics Visual Right -->
       <div class="grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
-        <div class="md:col-span-6 space-y-4 order-2 md:order-1" data-aos="fade-right">
+        <div class="md:col-span-6 space-y-4 order-2 md:order-1 kp-anim" data-dir="left">
           <span class="inline-block px-3 py-1 rounded-md bg-amber-500/10 border gold-border text-amber-400 text-xs font-semibold">
             02 • AUDIT, PAYROLL & MIS GROWTH
           </span>
@@ -601,7 +622,7 @@
             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Bank-Ready Project Reports (DPR) & CMA Data</li>
           </ul>
         </div>
-        <div class="md:col-span-6 order-1 md:order-2" data-aos="fade-left">
+        <div class="md:col-span-6 order-1 md:order-2 kp-anim" data-dir="right">
           <div class="kp-visual-frame">
             <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Business Growth Analytics and Audit Dashboard" loading="lazy" />
             <div class="kp-visual-overlay"></div>
@@ -619,7 +640,7 @@
   <!-- 5. Our Services Section -->
   <section id="services" class="py-20 px-4 sm:px-8 bg-slate-900/40 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
+      <div class="text-center max-w-3xl mx-auto mb-14 kp-anim" data-dir="up">
         <span class="text-amber-400 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">OUR SERVICES</span>
         <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-4">
           Committed to Excellence
@@ -657,7 +678,7 @@
 
   <!-- 6. Ticket-Based Inquiry / Contact Section -->
   <section id="contact" class="py-20 px-4 sm:px-8 bg-slate-950">
-    <div class="max-w-4xl mx-auto bg-slate-900 border gold-border rounded-2xl p-6 sm:p-10 shadow-2xl" data-aos="zoom-in">
+    <div class="max-w-4xl mx-auto bg-slate-900 border gold-border rounded-2xl p-6 sm:p-10 shadow-2xl kp-anim" data-dir="up">
       <div class="text-center mb-8">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border gold-border text-amber-400 text-xs font-semibold uppercase tracking-wider mb-2">
           Instant Support Ticket Desk
@@ -784,19 +805,8 @@
     </div>
   </footer>
 
-  <!-- AOS Scroll Animation JS -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
   <!-- Interactive Scripts -->
   <script>
-    // Re-triggers animations both when scrolling down AND scrolling back up
-    AOS.init({
-      duration: 750,
-      once: false,
-      mirror: true,
-      offset: 60
-    });
-
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -846,4 +856,278 @@
         highlights: "Includes: Zero-rated export refunds, inverted duty claims, and department query replies."
       },
       {
-        
+        title: "GST Registration",
+        dropdownValue: "GST Registration",
+        icon: "fa-solid fa-building-circle-check",
+        intro: "Hassle-free new GSTIN registration, amendments in core/non-core fields, and GST revocation support for startups, traders, e-commerce sellers, and service providers.",
+        highlights: "Includes: Documentation verification, ARN tracking, and GSTIN certificate issuance."
+      },
+      {
+        title: "PTRC / PTEC Registration",
+        dropdownValue: "PTRC / PTEC Registration",
+        icon: "fa-solid fa-id-card-clip",
+        intro: "Professional Tax Enrollment (PTEC) and Registration (PTRC) along with periodic return filings to ensure full state-level labor and tax compliance.",
+        highlights: "Includes: State portal registration, enrollment certificates, and periodic PT return filings."
+      },
+      {
+        title: "PF / ESIC Registration and Filing Returns",
+        dropdownValue: "PF / ESIC Registration and Filing Returns",
+        icon: "fa-solid fa-users-gear",
+        intro: "Employer EPFO & ESIC code registration, monthly ECR challan generation, employee UAN/IP onboarding, and statutory return compliance.",
+        highlights: "Includes: Employer code generation, employee onboarding, and monthly challan compliance."
+      },
+      {
+        title: "Payroll Working",
+        dropdownValue: "Payroll Working",
+        icon: "fa-solid fa-money-check-dollar",
+        intro: "Structured monthly salary processing, CTC structuring, attendance & leave adjustments, payslip generation, and statutory deduction calculations (PF, ESIC, PT, TDS).",
+        highlights: "Includes: Monthly payroll sheets, payslip generation, and statutory deduction summaries."
+      },
+      {
+        title: "Financial Reports",
+        dropdownValue: "Financial Reports",
+        icon: "fa-solid fa-file-invoice",
+        intro: "Comprehensive preparation of Balance Sheets, Profit & Loss Statements, Cash Flow Statements, and CMA data for banks, investors, and internal governance.",
+        highlights: "Includes: Balance Sheet & P&L finalization, Cash Flow statements, and ratio & CMA reporting."
+      },
+      {
+        title: "Project Report",
+        dropdownValue: "Project Report",
+        icon: "fa-solid fa-folder-open",
+        intro: "Bank-ready Detailed Project Reports (DPR) with 3-to-5 year financial projections, break-even analysis, and DSCR calculations for business loans, MSME/Mudra schemes, and investor pitches.",
+        highlights: "Includes: Projected P&L and Balance Sheet, cash flow modeling, and loan feasibility analysis."
+      },
+      {
+        title: "Monthly Reports for Understanding Growth of Business",
+        dropdownValue: "Monthly Reports for Understanding Growth of Business",
+        icon: "fa-solid fa-chart-line",
+        intro: "Customized MIS reports covering cash flow, profit margins, expense tracking, and receivables/payables analysis to help founders make data-driven growth decisions.",
+        highlights: "Includes: P&L variance analysis, expense tracking, and working capital insights."
+      },
+      {
+        title: "Consultancy Services Regarding Tax Savings",
+        dropdownValue: "Consultancy Services Regarding Tax Savings",
+        icon: "fa-solid fa-lightbulb",
+        intro: "Strategic, 100% legal tax planning and regime comparison (Old vs. New) for individuals and businesses to optimize tax outflow and boost net savings.",
+        highlights: "Includes: Old vs. New regime comparison, business expense structuring, and investment planning."
+      },
+      {
+        title: "Filing of TDS on Purchase of Property Above 50 Lakhs",
+        dropdownValue: "Filing of TDS on Purchase of Property Above 50 Lakhs",
+        icon: "fa-solid fa-house-chimney-crack",
+        intro: "End-to-end compliance under Section 194-IA including Form 26QB filing, 1% TDS challan deposit, and Form 16B certificate download for property buyers and sellers.",
+        highlights: "Includes: Form 26QB filing, seller PAN verification, and Form 16B certificate issuance."
+      },
+      {
+        title: "Registration of NGO U/S 80G",
+        dropdownValue: "Registration of NGO U/S 80G",
+        icon: "fa-solid fa-hand-holding-heart",
+        intro: "Complete assistance for Trusts, Societies, and Section 8 Companies to obtain 12A and 80G tax exemption approvals so donors can claim tax deductions.",
+        highlights: "Includes: Form 10A/10AB filing, 12A & 80G approval assistance, and trust deed review."
+      },
+      {
+        title: "Income Tax Registration",
+        dropdownValue: "Income Tax Registration",
+        icon: "fa-solid fa-address-card",
+        intro: "PAN & TAN allotment, e-Filing portal registration, DSC linking, and tax profile setup for new businesses, startups, and legal entities.",
+        highlights: "Includes: PAN/TAN allotment, e-Filing portal setup, and statutory registrations."
+      },
+      {
+        title: "Tax Audit",
+        dropdownValue: "Tax Audit",
+        icon: "fa-solid fa-magnifying-glass-chart",
+        intro: "Thorough verification of books of accounts and preparation of Form 3CA/3CB and 3CD under Section 44AB of the Income Tax Act for eligible businesses and professionals.",
+        highlights: "Includes: Form 3CA/3CB & 3CD preparation, ledger scrutiny, and compliance reporting."
+      },
+      {
+        title: "Statutory Audit",
+        dropdownValue: "Statutory Audit",
+        icon: "fa-solid fa-scale-balanced",
+        intro: "Independent financial statement auditing under the Companies Act to ensure true and fair reporting, regulatory compliance, and stakeholder confidence.",
+        highlights: "Includes: Balance sheet verification, statutory compliance checks, and audit documentation."
+      },
+      {
+        title: "Transfer Pricing",
+        dropdownValue: "Transfer Pricing",
+        icon: "fa-solid fa-globe",
+        intro: "Arm's-length pricing documentation, benchmarking analysis, and Form 3CEB certification for domestic and international related-party transactions.",
+        highlights: "Includes: Arm's length pricing analysis, Form 3CEB certification, and TP documentation."
+      },
+      {
+        title: "Account Writing Services",
+        dropdownValue: "Account Writing Services",
+        icon: "fa-solid fa-book-open",
+        intro: "Day-to-day bookkeeping, sales/purchase entries, bank reconciliations, and ledger maintenance in Tally Prime & Zoho Books for audit-ready financial records.",
+        highlights: "Includes: Sales & purchase entries, bank reconciliation, Tally/Zoho management, and MIS reporting."
+      },
+      {
+        title: "Custom / Other Advisory",
+        dropdownValue: "Other",
+        icon: "fa-solid fa-pen-to-square",
+        intro: "Have a specific accounting, compliance, or business registration requirement not listed above? Select 'Other' in our form and share your exact needs.",
+        highlights: "Includes: Udyam registration, custom compliance support, and tailored advisory."
+      }
+    ];
+
+    const kpWhatsappNumber = "918530306238";
+    const kpSupportEmail = "connect.kpfincrest@gmail.com";
+    const gridContainer = document.getElementById("kpServicesGrid");
+
+    kpServicesData.forEach((service, index) => {
+      const card = document.createElement("div");
+      card.className = "kp-service-box kp-anim";
+      card.setAttribute("data-dir", index % 2 === 0 ? "left" : "right");
+      card.onclick = () => openServiceModal(index);
+      card.innerHTML = `
+        <div class="kp-box-icon"><i class="${service.icon}"></i></div>
+        <h3 class="kp-box-title">${service.title}</h3>
+        <span class="kp-tap-hint">Tap for details ↗</span>
+      `;
+      gridContainer.appendChild(card);
+    });
+
+    // Bidirectional Scroll Animation Observer (Triggers scrolling DOWN and UP without hiding content)
+    if ('IntersectionObserver' in window) {
+      const animElements = document.querySelectorAll('.kp-anim');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const dir = entry.target.getAttribute('data-dir') || 'up';
+          const outClass = `out-${dir}`;
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(outClass);
+            entry.target.classList.add('in-view');
+          } else {
+            entry.target.classList.remove('in-view');
+            entry.target.classList.add(outClass);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      animElements.forEach((el) => observer.observe(el));
+    }
+
+    function openServiceModal(index) {
+      const item = kpServicesData[index];
+      document.getElementById("modalIcon").innerHTML = `<i class="${item.icon}"></i>`;
+      document.getElementById("modalTitle").innerText = item.title;
+      document.getElementById("modalIntro").innerText = item.intro;
+      document.getElementById("modalPoints").innerText = item.highlights;
+
+      const msg = encodeURIComponent(`Hello KP Fincrest™, I would like to enquire about *${item.title}*.`);
+      document.getElementById("modalWhatsappBtn").href = `https://wa.me/${kpWhatsappNumber}?text=${msg}`;
+
+      document.getElementById("modalFormBtn").onclick = () => {
+        closeServiceModal(null, true);
+        selectService(item.dropdownValue);
+      };
+
+      document.getElementById("kpServiceModal").classList.add("active");
+    }
+
+    function closeServiceModal(event, force = false) {
+      if (force || (event && event.target.id === "kpServiceModal")) {
+        document.getElementById("kpServiceModal").classList.remove("active");
+      }
+    }
+
+    function toggleOtherServiceBox() {
+      const dropdown = document.getElementById('service-select');
+      const otherContainer = document.getElementById('other-service-container');
+      const otherInput = document.getElementById('other-service-input');
+      if (dropdown.value === 'Other') {
+        otherContainer.classList.remove('hidden');
+        otherInput.setAttribute('required', 'true');
+        otherInput.focus();
+      } else {
+        otherContainer.classList.add('hidden');
+        otherInput.removeAttribute('required');
+        otherInput.value = '';
+      }
+    }
+
+    function selectService(serviceName) {
+      const dropdown = document.getElementById('service-select');
+      if (dropdown) {
+        dropdown.value = serviceName;
+        toggleOtherServiceBox();
+      }
+      mobileMenu.classList.add('hidden');
+    }
+
+    function generateTicketId() {
+      const now = new Date();
+      const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      const randPart = Math.floor(1000 + Math.random() * 9000);
+      return `KPF-${datePart}-${randPart}`;
+    }
+
+    function raiseTicket(channel) {
+      const nameInput = document.getElementById('client-name');
+      const phoneInput = document.getElementById('client-phone');
+      const emailInput = document.getElementById('client-email');
+      const priorityInput = document.getElementById('ticket-priority');
+      const serviceSelect = document.getElementById('service-select');
+      const otherInput = document.getElementById('other-service-input');
+      const msgInput = document.getElementById('client-message');
+
+      if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+        alert("Please enter your Name and Phone/WhatsApp Number to raise a ticket.");
+        nameInput.focus();
+        return;
+      }
+
+      let service = serviceSelect.value;
+      if (service === 'Other') {
+        const customService = otherInput.value.trim();
+        if (!customService) {
+          alert("Please specify your required service.");
+          otherInput.focus();
+          return;
+        }
+        service = `Other - ${customService}`;
+      }
+
+      const ticketId = generateTicketId();
+      const confirmBox = document.getElementById('ticket-confirmation-box');
+      const ticketDisplay = document.getElementById('generated-ticket-display');
+      ticketDisplay.innerText = `#${ticketId}`;
+      confirmBox.classList.remove('hidden');
+
+      const clientName = nameInput.value.trim();
+      const clientPhone = phoneInput.value.trim();
+      const clientEmail = emailInput.value.trim() || "Not provided";
+      const priority = priorityInput.value;
+      const details = msgInput.value.trim() || "Please connect regarding this service.";
+
+      if (channel === 'whatsapp') {
+        const waText =
+          `*NEW SUPPORT TICKET - KP FINCREST™*%0A` +
+          `*Ticket ID:* #${encodeURIComponent(ticketId)}%0A` +
+          `*Priority:* ${encodeURIComponent(priority)}%0A` +
+          `*Name:* ${encodeURIComponent(clientName)}%0A` +
+          `*Phone:* ${encodeURIComponent(clientPhone)}%0A` +
+          `*Email:* ${encodeURIComponent(clientEmail)}%0A` +
+          `*Service:* ${encodeURIComponent(service)}%0A` +
+          `*Query Details:* ${encodeURIComponent(details)}`;
+
+        window.open(`https://wa.me/${kpWhatsappNumber}?text=${waText}`, '_blank');
+      } else {
+        const subject = encodeURIComponent(`[Ticket #${ticketId}] ${service} Inquiry - ${clientName}`);
+        const body = encodeURIComponent(
+          `Hello KP Fincrest™ Support Desk,\n\n` +
+          `A new service query ticket has been raised:\n\n` +
+          `Ticket ID: #${ticketId}\n` +
+          `Priority: ${priority}\n` +
+          `Name / Business: ${clientName}\n` +
+          `Phone / WhatsApp: ${clientPhone}\n` +
+          `Email: ${clientEmail}\n` +
+          `Service Required: ${service}\n` +
+          `Query Details: ${details}\n\n` +
+          `Regards,\n${clientName}`
+        );
+        window.location.href = `mailto:${kpSupportEmail}?subject=${subject}&body=${body}`;
+      }
+    }
+  </script>
+</body>
+</html>
