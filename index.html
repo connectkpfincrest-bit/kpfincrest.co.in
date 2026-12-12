@@ -6,8 +6,14 @@
   <title>KP Fincrest™ | Accounting, Taxation, Audit & Compliance</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- AOS Scroll Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #0f172a;
@@ -38,138 +44,136 @@
       border-radius: 3px;
     }
 
-    /* Auto-Sliding + Manual Scrollable Square Service Cards */
-    .kp-marquee-wrapper {
-      width: 100%;
-      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+    /* Single Center Large Blue & Gold 3D Cube Tower Stage */
+    .kp-cubes-stage {
+      background: radial-gradient(circle at top, #1e293b 0%, #020617 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 22px 0;
+      padding: 24px 16px 36px;
       position: relative;
+      overflow: hidden;
     }
-    .kp-marquee-viewport {
-      overflow-x: auto;
-      overflow-y: hidden;
-      width: 100%;
-      scroll-behavior: auto !important;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      cursor: grab;
-      user-select: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .kp-marquee-viewport::-webkit-scrollbar {
-      display: none;
-    }
-    .kp-marquee-viewport.dragging {
-      cursor: grabbing;
-    }
-    .kp-marquee-track {
-      display: flex;
-      gap: 20px;
-      width: max-content;
-      padding: 4px 16px;
-    }
-    .kp-slide-square {
-      width: 175px;
-      height: 175px;
-      flex-shrink: 0;
-      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 16px;
-      padding: 16px 14px;
+    .kp-single-pedestal {
+      max-width: 340px;
+      height: 365px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.65);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 16px 20px 0;
+      border-bottom: 5px solid #d4af37;
+      border-radius: 16px 16px 10px 10px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.75) 0%, rgba(2, 6, 23, 0.95) 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      border-left: 1px solid rgba(212, 175, 55, 0.25);
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(212, 175, 55, 0.06);
+      position: relative;
+      overflow: hidden;
     }
-    .kp-slide-square:hover {
-      transform: translateY(-4px);
-      border-color: #f3d078;
-      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.2);
-    }
-    .kp-square-pic {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.22), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(212, 175, 55, 0.5);
+    .kp-active-tower {
       display: flex;
+      flex-direction: column-reverse;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.12);
-    }
-    .kp-square-pic i {
-      font-size: 30px;
-      color: #f3d078;
-    }
-    .kp-square-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      line-height: 1.35;
-      color: #f8fafc;
-      text-transform: uppercase;
-    }
-    .kp-slide-square:hover .kp-square-title {
-      color: #f3d078;
-    }
-
-    /* Manual Arrow Controls */
-    .kp-slider-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 20;
-      width: 36px;
-      height: 36px;
-      border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.65);
-      color: #f3d078;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      gap: 6px;
+      padding-bottom: 8px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-      transition: all 0.2s ease;
+      text-decoration: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .kp-slider-btn:hover {
-      background: #d4af37;
-      color: #020617;
+    .kp-active-tower.fade-out {
+      opacity: 0;
+      transform: scale(0.88) translateY(12px);
     }
-    .kp-slider-btn.prev {
-      left: 10px;
+    .kp-big-cube {
+      width: 90px;
+      height: 90px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 60%, #020617 100%);
+      border: 2px solid #d4af37;
+      border-bottom: 6px solid #9a7418;
+      border-right: 5px solid #b58c24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #f3d078;
+      text-shadow: 0 3px 12px rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.75),
+        inset 0 2px 3px rgba(243, 208, 120, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(-340px) rotate(-6deg) scale(0.92);
+      animation: kpSingleCubeThrow 0.52s cubic-bezier(0.22, 1.32, 0.42, 1) forwards;
     }
-    .kp-slider-btn.next {
-      right: 10px;
+    /* Proportional sizing for 5-letter (AUDIT) and 7-letter (PAYROLL) stacks */
+    .kp-active-tower.len-5 {
+      gap: 5px;
     }
-
+    .kp-active-tower.len-5 .kp-big-cube {
+      width: 60px;
+      height: 60px;
+      font-size: 31px;
+      border-radius: 12px;
+      border-bottom-width: 4px;
+      border-right-width: 4px;
+    }
+    .kp-active-tower.len-7 {
+      gap: 4px;
+    }
+    .kp-active-tower.len-7 .kp-big-cube {
+      width: 44px;
+      height: 44px;
+      font-size: 23px;
+      border-radius: 10px;
+      border-bottom-width: 3px;
+      border-right-width: 3px;
+    }
+    .kp-active-tower:hover .kp-big-cube {
+      border-color: #f3d078;
+      box-shadow:
+        0 16px 32px rgba(212, 175, 55, 0.3),
+        inset 0 2px 4px rgba(243, 208, 120, 0.5);
+    }
+    @keyframes kpSingleCubeThrow {
+      0% {
+        opacity: 0;
+        transform: translateY(-340px) rotate(-8deg) scale(0.9);
+      }
+      62% {
+        opacity: 1;
+        transform: translateY(7px) rotate(1.8deg) scale(1.02);
+      }
+      82% {
+        transform: translateY(-7px) rotate(-1deg) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+    }
     @media (max-width: 640px) {
-      .kp-slide-square {
-        width: 150px;
-        height: 150px;
-        padding: 12px 10px;
+      .kp-single-pedestal {
+        max-width: 300px;
+        height: 335px;
       }
-      .kp-square-pic {
-        width: 56px;
-        height: 56px;
-        margin-bottom: 10px;
+      .kp-big-cube {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
       }
-      .kp-square-pic i {
-        font-size: 24px;
+      .kp-active-tower.len-5 .kp-big-cube {
+        width: 54px;
+        height: 54px;
+        font-size: 27px;
       }
-      .kp-square-title {
-        font-size: 11.5px;
-      }
-      .kp-slider-btn {
-        width: 30px;
-        height: 30px;
-        font-size: 12px;
+      .kp-active-tower.len-7 .kp-big-cube {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
       }
     }
 
@@ -222,6 +226,52 @@
       letter-spacing: 0.4px;
     }
 
+    /* Corporate Image Frame Styling */
+    .kp-visual-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    .kp-visual-frame img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .kp-visual-frame:hover img {
+      transform: scale(1.04);
+    }
+    .kp-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.85) 0%, rgba(15, 23, 42, 0.15) 60%, transparent 100%);
+    }
+
+    /* Floating WhatsApp Button */
+    .kp-floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9990;
+      background: #10b981;
+      color: #ffffff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .kp-floating-wa:hover {
+      transform: scale(1.08);
+      background: #059669;
+    }
+
     /* Modal Overlay */
     .kp-modal-overlay {
       display: none;
@@ -263,6 +313,9 @@
       }
       .kp-box-title {
         font-size: 14px;
+      }
+      .kp-visual-frame img {
+        height: 240px;
       }
     }
   </style>
@@ -322,6 +375,7 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="#home" class="text-slate-200 hover:text-amber-400 transition">Home</a>
         <a href="#about" class="text-slate-200 hover:text-amber-400 transition">About Us</a>
+        <a href="#why-us" class="text-slate-200 hover:text-amber-400 transition">Why Us</a>
 
         <!-- Services Dropdown -->
         <div class="relative group">
@@ -376,6 +430,7 @@
     <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-3">
       <a href="#home" onclick="closeMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Home</a>
       <a href="#about" onclick="closeMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">About Us</a>
+      <a href="#why-us" onclick="closeMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Why Us</a>
       <a href="#services" onclick="closeMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Services</a>
       
       <!-- Mobile Services Quick Select -->
@@ -414,76 +469,21 @@
     </div>
   </header>
 
-  <!-- Auto-Sliding + Manual Swipeable Square Picture Cards -->
-  <div class="kp-marquee-wrapper" aria-label="Major Services Showcase">
-    <button type="button" class="kp-slider-btn prev" onclick="stepSlider(-210)" aria-label="Previous Services">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-
-    <div class="kp-marquee-viewport" id="kpMarqueeViewport">
-      <div class="kp-marquee-track" id="kpMarqueeTrack">
-        <!-- Set 1 -->
-        <a href="#contact" onclick="handleCardClick(event, 'Income Tax Return')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-          <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'GST Returns')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
-          <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'Tax Audit')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-          <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'TDS Filing Return')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
-          <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'Payroll Working')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
-          <span class="kp-square-title">PAYROLL, PF & ESIC</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'Account Writing Services')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
-          <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
-        </a>
-
-        <!-- Set 2 (Duplicate for Seamless Infinite Slide) -->
-        <a href="#contact" onclick="handleCardClick(event, 'Income Tax Return')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-          <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'GST Returns')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
-          <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'Tax Audit')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-          <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'TDS Filing Return')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
-          <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'Payroll Working')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
-          <span class="kp-square-title">PAYROLL, PF & ESIC</span>
-        </a>
-        <a href="#contact" onclick="handleCardClick(event, 'Account Writing Services')" class="kp-slide-square" draggable="false">
-          <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
-          <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
-        </a>
-      </div>
+  <!-- Sequential Single-Tower Blue & Gold 3D Cube Stage -->
+  <section class="kp-cubes-stage" aria-label="Services 3D Cube Drop Showcase">
+    <div class="max-w-md mx-auto text-center mb-3">
+      <span id="kpCurrentStageLabel" class="text-[11px] uppercase tracking-[0.22em] text-amber-400 font-semibold">
+        Tap Service to Enquire • GST
+      </span>
     </div>
 
-    <button type="button" class="kp-slider-btn next" onclick="stepSlider(210)" aria-label="Next Services">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
-  </div>
+    <!-- Single Center Pedestal -->
+    <div id="kpSinglePedestal" class="kp-single-pedestal"></div>
+  </section>
 
   <!-- Hero Section -->
   <section id="home" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
-    <div class="max-w-5xl mx-auto text-center">
+    <div class="max-w-5xl mx-auto text-center" data-aos="fade-up">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border gold-border text-amber-400 text-xs sm:text-sm font-medium mb-6">
         <span>KP FINCREST™ • Financial & Consulting</span>
       </div>
@@ -505,20 +505,20 @@
     </div>
   </section>
 
-  <!-- About Us Section -->
+  <!-- About Us Section (Left-to-Right & Right-to-Left Motion) -->
   <section id="about" class="py-20 px-4 sm:px-8 bg-slate-900/60 border-y border-slate-800/80">
     <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
       
-      <!-- Brand Card / Logo Showcase -->
-      <div class="md:col-span-5 flex justify-center">
+      <!-- Brand Card / Logo Showcase (Slides from Left) -->
+      <div class="md:col-span-5 flex justify-center" data-aos="fade-right">
         <div class="bg-slate-950 p-6 rounded-2xl border gold-border shadow-2xl max-w-xs w-full text-center">
           <img src="Logo.png" alt="KP Fincrest™ Trademark Logo" class="w-56 h-56 mx-auto object-contain rounded-xl mb-4" />
           <p class="text-xs text-slate-400 tracking-widest uppercase">Trusted Compliance Partner</p>
         </div>
       </div>
 
-      <!-- About Content -->
-      <div class="md:col-span-7 space-y-5">
+      <!-- About Content (Slides from Right) -->
+      <div class="md:col-span-7 space-y-5" data-aos="fade-left">
         <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">About Us</span>
         <h2 class="text-2xl sm:text-4xl font-bold text-white">
           Simplifying Finance & Compliance So You Can Scale Stress-Free
@@ -559,10 +559,85 @@
     </div>
   </section>
 
+  <!-- Corporate Visual Showcase: Zig-Zag Left-Right Motion Section -->
+  <section id="why-us" class="py-20 px-4 sm:px-8 bg-slate-950 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto space-y-20">
+      
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+        <span class="text-amber-400 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">WHY CHOOSE KP FINCREST™</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">
+          Precision Accounting & Proactive Advisory
+        </h2>
+      </div>
+
+      <!-- Row 1: Image Left (fade-right) | Content Right (fade-left) -->
+      <div class="grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+        <div class="md:col-span-6" data-aos="fade-right">
+          <div class="kp-visual-frame">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80" alt="Taxation and Financial Planning" loading="lazy" />
+            <div class="kp-visual-overlay"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-amber-400 font-semibold uppercase tracking-wider">
+              <span>100% Deadline Accuracy</span>
+              <span>Pan-India Digital Filing</span>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-6 space-y-4" data-aos="fade-left">
+          <span class="inline-block px-3 py-1 rounded-md bg-amber-500/10 border gold-border text-amber-400 text-xs font-semibold">
+            01 • TAXATION & GST MASTERY
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white">
+            Zero-Penalty Filings & Maximum Input Tax Credit
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Late filings and GSTR-2B mismatches directly hurt your working capital. We reconcile every invoice, verify TDS challans, and file your returns well ahead of due dates.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-200 pt-1">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Automated ITC & AIS/26AS Reconciliation</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Legal Tax-Saving & Regime Advisory</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Dedicated Support for Notices & Refunds</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Row 2: Content Left (fade-right) | Image Right (fade-left) -->
+      <div class="grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+        <div class="md:col-span-6 space-y-4 order-2 md:order-1" data-aos="fade-right">
+          <span class="inline-block px-3 py-1 rounded-md bg-amber-500/10 border gold-border text-amber-400 text-xs font-semibold">
+            02 • AUDIT, PAYROLL & MIS GROWTH
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white">
+            Audit-Ready Books & Clear Business Intelligence
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            From daily Tally/Zoho bookkeeping and monthly PF/ESIC payroll to bank-ready Project Reports and Statutory Audits—we turn raw financial data into clear growth insights.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-200 pt-1">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Monthly Business Growth & Cash-Flow MIS</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> End-to-End Payroll, PF, ESIC & PT Compliance</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Detailed Project Reports (DPR) for Bank Loans</li>
+          </ul>
+        </div>
+        <div class="md:col-span-6 order-1 md:order-2" data-aos="fade-left">
+          <div class="kp-visual-frame">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Business Growth Analytics and Audit" loading="lazy" />
+            <div class="kp-visual-overlay"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-amber-400 font-semibold uppercase tracking-wider">
+              <span>Tally Prime & Zoho Experts</span>
+              <span>Audit-Ready Ledgers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- Services Section (Clean 3-Column Icon Grid + Tap-to-View Modal) -->
-  <section id="services" class="py-20 px-4 sm:px-8 bg-slate-950 border-b border-slate-800/80">
+  <section id="services" class="py-20 px-4 sm:px-8 bg-slate-900/40 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
         <span class="text-amber-400 font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">OUR SERVICES</span>
         <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-4">
           Committed to Excellence
@@ -599,8 +674,8 @@
   </div>
 
   <!-- Inquiry / Contact Section -->
-  <section id="contact" class="py-20 px-4 sm:px-8 bg-slate-900/50">
-    <div class="max-w-4xl mx-auto bg-slate-900 border gold-border rounded-2xl p-6 sm:p-10 shadow-2xl">
+  <section id="contact" class="py-20 px-4 sm:px-8 bg-slate-950">
+    <div class="max-w-4xl mx-auto bg-slate-900 border gold-border rounded-2xl p-6 sm:p-10 shadow-2xl" data-aos="zoom-in">
       <div class="text-center mb-8">
         <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Request a Service Consultation</h2>
         <p class="text-slate-400 text-sm">Select your required service (or choose "Other" to enter your own requirement) and connect with us directly.</p>
@@ -662,6 +737,11 @@
     </div>
   </section>
 
+  <!-- Floating WhatsApp Quick Chat Button -->
+  <a href="https://wa.me/918530306238" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="kp-floating-wa">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
   <!-- Footer -->
   <footer class="bg-slate-950 border-t border-slate-800 py-10 px-4 sm:px-8 text-sm text-slate-400">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
@@ -688,8 +768,17 @@
     </div>
   </footer>
 
+  <!-- AOS Scroll Animation JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
   <!-- Interactive Scripts -->
   <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 70
+    });
+
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -708,122 +797,90 @@
       mobileServicesIcon.classList.toggle('rotate-180');
     });
 
-    // Continuous Auto-Slide + Manual Swipe / Drag / Arrow Controller
-    const marqueeViewport = document.getElementById('kpMarqueeViewport');
-    const marqueeTrack = document.getElementById('kpMarqueeTrack');
-    let exactScroll = 0;
-    let isAutoPaused = false;
-    let isDragging = false;
-    let hasDragged = false;
-    let startX = 0;
-    let scrollStart = 0;
-    let resumeTimer = null;
+    // Sequential Single-Tower Cube Drop Sequence (GST, TAX, TDS, ITR, PAYROLL, AUDIT, PF, ESIC)
+    const kpSequenceWords = [
+      {
+        lettersBottomToTop: ['T', 'S', 'G'],
+        serviceValue: 'GST Returns',
+        label: 'GST'
+      },
+      {
+        lettersBottomToTop: ['X', 'A', 'T'],
+        serviceValue: 'Consultancy Services Regarding Tax Savings',
+        label: 'TAX'
+      },
+      {
+        lettersBottomToTop: ['S', 'D', 'T'],
+        serviceValue: 'TDS Filing Return',
+        label: 'TDS'
+      },
+      {
+        lettersBottomToTop: ['R', 'T', 'I'],
+        serviceValue: 'Income Tax Return',
+        label: 'ITR'
+      },
+      {
+        lettersBottomToTop: ['L', 'L', 'O', 'R', 'Y', 'A', 'P'],
+        serviceValue: 'Payroll Working',
+        label: 'PAYROLL'
+      },
+      {
+        lettersBottomToTop: ['T', 'I', 'D', 'U', 'A'],
+        serviceValue: 'Tax Audit',
+        label: 'AUDIT'
+      },
+      {
+        lettersBottomToTop: ['F', 'P'],
+        serviceValue: 'PF / ESIC Registration and Filing Returns',
+        label: 'PF'
+      },
+      {
+        lettersBottomToTop: ['C', 'I', 'S', 'E'],
+        serviceValue: 'PF / ESIC Registration and Filing Returns',
+        label: 'ESIC'
+      }
+    ];
 
-    function pauseTemporarily(delay = 1500) {
-      isAutoPaused = true;
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => {
-        if (!isDragging) {
-          exactScroll = marqueeViewport.scrollLeft;
-          isAutoPaused = false;
-        }
-      }, delay);
+    const pedestalEl = document.getElementById('kpSinglePedestal');
+    const stageLabelEl = document.getElementById('kpCurrentStageLabel');
+    let currentWordIdx = 0;
+
+    function playNextWordStack() {
+      const item = kpSequenceWords[currentWordIdx];
+      const len = item.lettersBottomToTop.length;
+      stageLabelEl.innerText = `Tap Service to Enquire • ${item.label}`;
+      pedestalEl.innerHTML = '';
+
+      const tower = document.createElement('a');
+      tower.href = '#contact';
+      tower.className = `kp-active-tower len-${len}`;
+      tower.title = `Enquire about ${item.label}`;
+      tower.onclick = () => selectService(item.serviceValue);
+      pedestalEl.appendChild(tower);
+
+      const stepDelay = len > 4 ? 260 : 420;
+
+      item.lettersBottomToTop.forEach((letter, idx) => {
+        setTimeout(() => {
+          const cube = document.createElement('div');
+          cube.className = 'kp-big-cube';
+          cube.innerText = letter;
+          tower.appendChild(cube);
+        }, idx * stepDelay);
+      });
+
+      const totalDropDuration = (len - 1) * stepDelay + 1250;
+
+      setTimeout(() => {
+        tower.classList.add('fade-out');
+        setTimeout(() => {
+          currentWordIdx = (currentWordIdx + 1) % kpSequenceWords.length;
+          playNextWordStack();
+        }, 480);
+      }, totalDropDuration);
     }
 
-    function normalizeLoopScroll() {
-      const halfWidth = marqueeTrack.scrollWidth / 2;
-      if (halfWidth <= 0) return;
-      if (marqueeViewport.scrollLeft >= halfWidth) {
-        marqueeViewport.scrollLeft -= halfWidth;
-        exactScroll = marqueeViewport.scrollLeft;
-      } else if (marqueeViewport.scrollLeft < 0) {
-        marqueeViewport.scrollLeft += halfWidth;
-        exactScroll = marqueeViewport.scrollLeft;
-      }
-    }
-
-    function autoSlideLoop() {
-      if (!isAutoPaused && !isDragging) {
-        exactScroll += 1.0;
-        const halfWidth = marqueeTrack.scrollWidth / 2;
-        if (halfWidth > 0 && exactScroll >= halfWidth) {
-          exactScroll -= halfWidth;
-        }
-        marqueeViewport.scrollLeft = exactScroll;
-      }
-      requestAnimationFrame(autoSlideLoop);
-    }
-    requestAnimationFrame(autoSlideLoop);
-
-    // Arrow Buttons Step (Manual Control)
-    function stepSlider(offset) {
-      pauseTemporarily(1800);
-      const halfWidth = marqueeTrack.scrollWidth / 2;
-      let target = marqueeViewport.scrollLeft + offset;
-      if (target < 0) {
-        marqueeViewport.scrollLeft += halfWidth;
-        target = marqueeViewport.scrollLeft + offset;
-      } else if (target >= halfWidth) {
-        marqueeViewport.scrollLeft -= halfWidth;
-        target = marqueeViewport.scrollLeft + offset;
-      }
-      marqueeViewport.scrollLeft = target;
-      exactScroll = marqueeViewport.scrollLeft;
-    }
-
-    // Mouse Drag Support (Desktop)
-    marqueeViewport.addEventListener('mousedown', (e) => {
-      isDragging = true;
-      hasDragged = false;
-      isAutoPaused = true;
-      marqueeViewport.classList.add('dragging');
-      startX = e.pageX - marqueeViewport.offsetLeft;
-      scrollStart = marqueeViewport.scrollLeft;
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      const x = e.pageX - marqueeViewport.offsetLeft;
-      const walk = x - startX;
-      if (Math.abs(walk) > 5) hasDragged = true;
-      marqueeViewport.scrollLeft = scrollStart - walk;
-      normalizeLoopScroll();
-      exactScroll = marqueeViewport.scrollLeft;
-    });
-
-    window.addEventListener('mouseup', () => {
-      if (!isDragging) return;
-      isDragging = false;
-      marqueeViewport.classList.remove('dragging');
-      pauseTemporarily(1200);
-    });
-
-    // Touch & Trackpad Manual Scroll Support (Mobile & Laptop)
-    marqueeViewport.addEventListener('touchstart', () => {
-      isAutoPaused = true;
-      clearTimeout(resumeTimer);
-    }, { passive: true });
-
-    marqueeViewport.addEventListener('touchend', () => {
-      exactScroll = marqueeViewport.scrollLeft;
-      pauseTemporarily(1500);
-    }, { passive: true });
-
-    marqueeViewport.addEventListener('scroll', () => {
-      if (isAutoPaused || isDragging) {
-        normalizeLoopScroll();
-        exactScroll = marqueeViewport.scrollLeft;
-      }
-    }, { passive: true });
-
-    function handleCardClick(e, serviceName) {
-      if (hasDragged) {
-        e.preventDefault();
-        hasDragged = false;
-        return;
-      }
-      selectService(serviceName);
-    }
+    playNextWordStack();
 
     // Complete Service Data
     const kpServicesData = [
@@ -975,6 +1032,8 @@
     kpServicesData.forEach((service, index) => {
       const card = document.createElement("div");
       card.className = "kp-service-box";
+      card.setAttribute("data-aos", index % 2 === 0 ? "fade-up" : "zoom-in");
+      card.setAttribute("data-aos-delay", (index % 3) * 80);
       card.onclick = () => openServiceModal(index);
       card.innerHTML = `
         <div class="kp-box-icon"><i class="${service.icon}"></i></div>
@@ -1008,7 +1067,6 @@
       }
     }
 
-    // Show/hide custom input when "Other" is selected
     function toggleOtherServiceBox() {
       const dropdown = document.getElementById('service-select');
       const otherContainer = document.getElementById('other-service-container');
